@@ -1,13 +1,25 @@
 const socket = io("http://localhost:3000");
 
-const messageInput = document.querySelector("#message");
+const roomIdElement = document.querySelector("#roomid");
+const playersList = document.querySelector("#players-list");
+
 const messageOutput = document.querySelector("#output");
-const roomInput = document.querySelector("#room");
+
+const roomInput = document.querySelector("#room-input");
+const nameInput = document.querySelector("#name-input");
+const joinRoomButton = document.querySelector("#join-room-button");
+const leaveRoomButton = document.querySelector("#leave-room-button");
 
 let currentRoom = "";
 
 socket.on("connect", () => {
     console.log("Connected:", socket.id);
+
+    if (currentRoom === "") {
+        roomIdElement.innerHTML = "None";
+    } else {
+        roomIdElement.innerHTML = currentRoom;
+    }
     displayMessage(`Connected with ID: ${socket.id}`);
 });
 
@@ -15,32 +27,74 @@ socket.on("receive-message", (sender, message) => {
     displayMessage(`${sender}: ${message}`);
 });
 
-messageInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-        sendMessage();
-    }
+socket.on("room-members-updated", ({ roomId, members }) => {
+    playersList.innerHTML = "";
+
+    members.forEach((member) => {
+        const li = document.createElement("li");
+
+        li.textContent = member.isCreator ? `${member.id} (Dealer)` : member.id;
+
+        playersList.appendChild(li);
+    });
 });
 
-function joinRoom() {
-    currentRoom = roomInput.value.trim();
-    if (currentRoom === "") return;
+function createRoom() {
+    const name = nameInput.value.trim();
 
-    socket.emit("join-room", currentRoom, (callbackMessage) => {
-        displayMessage(callbackMessage);
-    });
-}
-
-function sendMessage() {
-    const message = messageInput.value;
-    if (message.trim() === "") return;
-    if (currentRoom === "") {
-        displayMessage("Join a room first");
+    if (name === "") {
+        displayMessage("Enter name!");
         return;
     }
 
-    messageInput.value = "";
+    socket.emit("create-room", name, (response) => {
+        if (!response.success) {
+            displayMessage(response.Message);
+            return;
+        }
 
-    // displayMessage(message);
+        currentRoom = response.roomId;
+        roomIdElement.innerHTML = currentRoom;
+
+        playersList.innerHTML += `<li>${response.creatorId} (Dealer)</li>`;
+
+        displayMessage(`Created and joined room ${currentRoom}`);
+
+        roomInput.value = currentRoom;
+        joinRoomButton.style.display = "none";
+        leaveRoomButton.style.display = "block";
+        roomInput.disabled = true;
+    });
+}
+
+function joinRoom(roomId = null) {
+    const room = roomId?.trim().toUpperCase() || roomInput.value.trim().toUpperCase();
+
+    if (!room) return;
+
+    socket.emit("join-room", room, (response) => {
+        displayMessage(response.message);
+
+        if (response.success) {
+            currentRoom = response.roomId;
+            document.querySelector("#roomid").textContent = currentRoom;
+            playersList.innerHTML += `<li>${socket.id} (Dealer)</li>`;
+
+            joinRoomButton.style.display = "none";
+            leaveRoomButton.style.display = "block";
+            roomInput.disabled = true;
+        }
+    });
+}
+
+function placeBet(bet) {
+    if (!currentRoom) {
+        displayMessage("Join or create a room first");
+        return;
+    }
+
+    message = `placing bet: ${bet}`;
+
     socket.emit("send-message", message, currentRoom);
 }
 

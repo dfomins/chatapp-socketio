@@ -1,0 +1,106 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+p {
+    margin: 0;
+    padding: 0;
+}
+
+section {
+    width: 100%;
+    height: 100vh;
+    padding: 20px;
+    padding-right: 20px;
+}
+
+.top-window {
+    display: flex;
+    height: 80%;
+    border: 1px solid black;
+}
+
+.output-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+.output-panel p {
+    word-break: break-word;
+}
+
+.roomid-label p {
+    margin: 0;
+}
+
+.game-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 30%;
+    padding: 15px;
+    background-color: #e3e3e3;
+}
+
+.game-panel ol {
+    margin: 0;
+    padding-left: 24px;
+}
+
+.input-window {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: auto;
+    margin-top: 10px;
+}
+
+.input-window input {
+    width: 100%;
+    outline: none;
+}
+
+.input-area {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-area > div {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.bet-button {
+    flex: 1;
+    height: 40px;
+}
+
+.bet-button > button {
+    width: 100%;
+    height: 100%;
+    font-size: 16px;
+}
+
+.room-input {
+    display: flex;
+    height: 40px;
+}
+
+.room-input > input,
+.room-input > button {
+    width: 50%;
+    padding-left: 5px;
+    padding-right: 5px;
+    font-size: 16px;
+}

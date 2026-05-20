@@ -4,92 +4,47 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Document</title>
+        <link rel="stylesheet" type="text/css" href="style.css" />
     </head>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            padding: 0;
-        }
-
-        section {
-            width: 100%;
-            height: 100vh;
-            padding: 20px;
-            padding-right: 20px;
-        }
-
-        .output-window {
-            height: 80%;
-            border: 1px solid black;
-
-            display: flex;
-            flex-direction: column;
-        }
-
-        .output {
-            flex: 1;
-            padding-left: 10px;
-            padding-right: 10px;
-            overflow-y: auto;
-        }
-
-        .output p {
-            word-break: break-word;
-        }
-
-        .userid-label {
-            width: 100%;
-            /* height: 20px; */
-            background-color: gray;
-            color: white;
-            padding: 10px;
-            text-align: center;
-        }
-
-        .userid-label p {
-            margin: 0;
-        }
-
-        .input-window {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            height: auto;
-            margin-top: 10px;
-        }
-
-        .input-window input {
-            width: 100%;
-            outline: none;
-        }
-
-        .input-area {
-            display: flex;
-            gap: 10px;
-        }
-    </style>
     <body>
         <section>
-            <div class="output-window">
-                <!-- <div class="userid-label">
-                    <p>User ID: <span id="userid"></span></p>
-                </div> -->
-                <div id="output" class="output"></div>
+            <div class="top-window">
+                <div class="output-panel" id="output"></div>
+                <div class="game-panel">
+                    <p>Room ID: <span id="roomid"></span></p>
+                    <p>Players:</p>
+                    <ol id="players-list"></ol>
+                </div>
             </div>
             <div class="input-window">
                 <div class="input-area">
-                    <label>Message</label>
-                    <input id="message" type="text" />
-                    <button onclick="sendMessage()">Send</button>
+                    <label>Bet</label>
+                    <div>
+                        <div class="bet-button">
+                            <button onclick="placeBet(5)">5</button>
+                        </div>
+                        <div class="bet-button">
+                            <button>10</button>
+                        </div>
+                        <div class="bet-button">
+                            <button>20</button>
+                        </div>
+                        <div class="bet-button">
+                            <button>40</button>
+                        </div>
+                    </div>
                 </div>
                 <div class="input-area">
                     <label>Room</label>
-                    <input id="room" type="text" />
-                    <button onclick="joinRoom()">Join</button>
+                    <div class="room-input">
+                        <input id="room-input" type="text" placeholder="Room ID" required />
+                        <input id="name-input" type="text" placeholder="Name" required />
+                        <button id="join-room-button" onclick="joinRoom()">Join</button>
+                        <button id="leave-room-button" onclick="leaveRoom()" style="display: none">Leave</button>
+                    </div>
+                </div>
+                <div>
+                    <button onclick="createRoom()">Create room</button>
                 </div>
             </div>
         </section>
